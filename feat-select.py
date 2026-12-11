@@ -15,10 +15,7 @@ NORM arm does not change which genes are chosen. The written values are
 normalized_h5 restricted to those genes.
 """
 
-import argparse
-import sys
 from functools import partial
-from pathlib import Path
 
 import anndata as ad
 import h5py
@@ -26,23 +23,7 @@ import numpy as np
 from scipy import sparse
 from samalg import SAM
 from samalg import utilities as ut
-
-sys.path.insert(0, str(Path(__file__).parent / "src"))  # vendored `common` (src/common)
-from common import cli  # noqa: E402
-
-
-def parse_args():
-    p = argparse.ArgumentParser(description="FEAT module: SAM")
-    cli.add_base_args(p)              # --output_dir, --name
-    cli.add_stage_args(p, "FEAT")     # the FEAT stage I/O, from the plan's schema
-    p.add_argument("--number_selected", type=int, required=True,
-                   help="number of top-weighted genes to keep")
-    p.add_argument("--random_seed", type=int, default=0,
-                   help="seed for SAM's PCA and the hnswlib kNN index")
-    p.add_argument("--thresh_high", type=float, default=0.96,
-                   help="drop genes detected in more than this fraction of cells "
-                        "(upstream default 0.96; 1.0 keeps all)")
-    return p.parse_args()
+from obkit import cli
 
 
 def read_tenx(path):
@@ -106,7 +87,16 @@ def rank_genes(counts, seed, thresh_high):
 
 
 def main():
-    args = parse_args()
+    args = (
+        cli.schema("src/common/schema/FEAT.json")
+        .params(
+            number_selected=int,  # top-weighted genes to keep
+            random_seed=int,      # SAM's PCA and the hnswlib kNN index
+            thresh_high=float,    # drop genes detected in more than this fraction of cells
+        )
+        .outputs("normalized_selected_h5")
+        .parse()
+    )
     norm, genes, cells = read_tenx(args.normalized_h5)
     print(f"normalized_h5 (genes x cells): {norm.shape}")
     if not 0 < args.number_selected <= len(genes):
@@ -121,9 +111,7 @@ def main():
     assert keep.sum() == args.number_selected
     print(f"selected {keep.sum()} / {len(genes)} genes")
 
-    out = Path(args.output_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    write_tenx(out / f"{args.name}_normalized_selected.h5", norm[keep, :], genes[keep], cells)
+    write_tenx(args.outputs["normalized_selected_h5"], norm[keep, :], genes[keep], cells)
 
 
 if __name__ == "__main__":
