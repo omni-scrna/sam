@@ -2,6 +2,7 @@
 name: sam
 channels:
 - conda-forge
+- https://repo.prefix.dev/almost-conductor
 - nodefaults
 dependencies:
 - python 3.12.*
@@ -16,6 +17,7 @@ dependencies:
 - hnswlib *
 - dill *
 - packaging *
+- obkit >=0.2.0,<0.3
 - pip
 - pip:
   - sc-sam==2.0.2

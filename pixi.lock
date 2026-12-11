@@ -2,19 +2,20 @@ version: 7
 platforms:
 - name: linux-64
   virtual-packages:
-  - __unix=0=0
+  - __unix=0
   - __linux=4.18
   - __glibc=2.28
   - __archspec=0=x86_64
 - name: osx-arm64
   virtual-packages:
-  - __unix=0=0
+  - __unix=0
   - __osx=13.0
   - __archspec=0=m1
 environments:
   default:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://repo.prefix.dev/almost-conductor/
     indexes:
     - https://pypi.org/simple
     packages:
@@ -121,6 +122,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zarr-3.4.1-pyhc364b38_0.conda
+      - conda: https://repo.prefix.dev/almost-conductor/noarch/obkit-0.2.0-pyh4616a5c_0.conda
       - pypi: https://files.pythonhosted.org/packages/26/51/33d8f345ef9b58063f4cbf63cc2f8c6a2cb9f228b9d4e0798484f3d183a7/sc_sam-2.0.2-py3-none-any.whl
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/anndata-0.13.4-pyhd8ed1ab_0.conda
@@ -218,10 +220,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/umap-learn-0.5.12-py312h81bd7bf_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-0.2.5-h74c22ad_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
+      - conda: https://repo.prefix.dev/almost-conductor/noarch/obkit-0.2.0-pyh4616a5c_0.conda
       - pypi: https://files.pythonhosted.org/packages/26/51/33d8f345ef9b58063f4cbf63cc2f8c6a2cb9f228b9d4e0798484f3d183a7/sc_sam-2.0.2-py3-none-any.whl
   dev:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
+    - url: https://repo.prefix.dev/almost-conductor/
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
@@ -1850,7 +1854,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/pydantic?source=compressed-mapping
+  - pkg:pypi/pydantic?source=hash-mapping
   run_exports: {}
   size: 358514
   timestamp: 1791761552444
@@ -1963,7 +1967,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/scverse-misc?source=compressed-mapping
+  - pkg:pypi/scverse-misc?source=hash-mapping
   run_exports: {}
   size: 29631
   timestamp: 1791988636984
@@ -2097,7 +2101,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/zarr?source=compressed-mapping
+  - pkg:pypi/zarr?source=hash-mapping
   run_exports: {}
   size: 556765
   timestamp: 1791523946731
@@ -3290,6 +3294,16 @@ packages:
     - zstd >=1.5.7,<1.6.0a0
   size: 433687
   timestamp: 1786599629846
+- conda: https://repo.prefix.dev/almost-conductor/noarch/obkit-0.2.0-pyh4616a5c_0.conda
+  sha256: 324b737d168a05ee22331c5d73f6745f6aa34b12b87022259d58d428f82abd80
+  md5: 9784bca696dfc21a547bed58db3abfa6
+  depends:
+  - python >=3.11
+  - python
+  license: MIT
+  run_exports: {}
+  size: 16451
+  timestamp: 1796741652549
 - pypi: https://files.pythonhosted.org/packages/26/51/33d8f345ef9b58063f4cbf63cc2f8c6a2cb9f228b9d4e0798484f3d183a7/sc_sam-2.0.2-py3-none-any.whl
   name: sc-sam
   version: 2.0.2
